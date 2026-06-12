@@ -1,0 +1,234 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-cream: var(--cream);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-stage: var(--stage);
+  --color-stage-deep: var(--stage-deep);
+  --color-piano: var(--piano);
+
+  --font-display: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-score: "Cormorant Garamond", serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Brand palette */
+  --gold: oklch(0.82 0.11 75);
+  --gold-soft: oklch(0.88 0.07 80);
+  --cream: oklch(0.95 0.025 80);
+  --paper: oklch(0.93 0.03 78);
+  --ink: oklch(0.18 0.01 60);
+  --stage: oklch(0.13 0.008 260);
+  --stage-deep: oklch(0.07 0.005 260);
+  --piano: oklch(0.06 0.005 60);
+
+  /* Semantic */
+  --background: oklch(0.10 0.008 260);
+  --foreground: oklch(0.95 0.025 80);
+  --card: oklch(0.10 0.01 50);
+  --card-foreground: oklch(0.92 0.03 80);
+  --popover: oklch(0.10 0.01 50);
+  --popover-foreground: oklch(0.92 0.03 80);
+  --primary: oklch(0.82 0.11 75);
+  --primary-foreground: oklch(0.12 0.01 50);
+  --secondary: oklch(0.18 0.02 50);
+  --secondary-foreground: oklch(0.92 0.03 80);
+  --muted: oklch(0.20 0.015 50);
+  --muted-foreground: oklch(0.70 0.03 75);
+  --accent: oklch(0.82 0.11 75);
+  --accent-foreground: oklch(0.12 0.01 50);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: oklch(0.98 0.01 80);
+  --border: oklch(0.30 0.03 60 / 0.3);
+  --input: oklch(0.20 0.02 50);
+  --ring: oklch(0.82 0.11 75);
+
+  /* Effects */
+  --gradient-stage: radial-gradient(
+      ellipse at 50% 40%,
+      oklch(0.18 0.02 260 / 0.9) 0%,
+      oklch(0.09 0.01 260) 55%,
+      oklch(0.04 0.005 260) 100%
+    );
+  --gradient-piano: linear-gradient(
+    180deg,
+    oklch(0.12 0.008 60) 0%,
+    oklch(0.05 0.004 60) 100%
+  );
+  --gradient-gold: linear-gradient(
+    135deg,
+    oklch(0.88 0.10 82) 0%,
+    oklch(0.78 0.13 70) 50%,
+    oklch(0.65 0.12 60) 100%
+  );
+  --gradient-paper: radial-gradient(
+    ellipse at 50% 30%,
+    oklch(0.96 0.025 82) 0%,
+    oklch(0.90 0.035 78) 100%
+  );
+
+  --shadow-piano: 0 40px 80px -20px oklch(0 0 0 / 0.8),
+    0 20px 40px -10px oklch(0 0 0 / 0.55),
+    inset 0 1px 0 oklch(1 0 0 / 0.05);
+  --shadow-inset-paper: inset 0 4px 24px oklch(0.4 0.05 50 / 0.25),
+    inset 0 0 60px oklch(0.5 0.08 60 / 0.1);
+  --shadow-gold: 0 0 24px oklch(0.82 0.11 75 / 0.35);
+
+  --transition-smooth: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark {
+  /* same — app is dark by default */
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% 0%, oklch(0.18 0.025 260 / 0.6), transparent 60%),
+      radial-gradient(ellipse 70% 45% at 50% 100%, oklch(0.32 0.07 45 / 0.55), transparent 70%),
+      linear-gradient(180deg, oklch(0.10 0.008 260) 0%, oklch(0.10 0.008 260) 55%, oklch(0.22 0.05 45) 80%, oklch(0.28 0.07 40) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .bg-gradient-gold {
+    background-image: var(--gradient-gold);
+  }
+
+  .bg-gradient-paper {
+    background-image: var(--gradient-paper);
+  }
+
+  .bg-gradient-piano {
+    background-image: var(--gradient-piano);
+  }
+
+  .bg-gradient-stage {
+    background-image: var(--gradient-stage);
+  }
+
+  .shadow-piano {
+    box-shadow: var(--shadow-piano);
+  }
+
+  .shadow-paper-inset {
+    box-shadow: var(--shadow-inset-paper);
+  }
+
+  .shadow-gold-glow {
+    box-shadow: var(--shadow-gold);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  /* Subtle premium grain on the stage */
+  .stage-grain {
+    position: relative;
+  }
+  .stage-grain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, oklch(0.7 0.05 60 / 0.05) 0, transparent 35%),
+      radial-gradient(circle at 80% 80%, oklch(0.7 0.05 260 / 0.06) 0, transparent 40%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  /* Paper grain */
+  .paper-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, oklch(0.7 0.05 60 / 0.08) 0, transparent 40%),
+      radial-gradient(circle at 80% 70%, oklch(0.7 0.05 60 / 0.06) 0, transparent 50%);
+    pointer-events: none;
+  }
+
+  /* Slim scrollbar for the score sheet */
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: oklch(0.18 0.01 60 / 0.4);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.82 0.11 75 / 0.5);
+  }
+
+  /* Print: clean monochrome multi-page score */
+  @media print {
+    body { background: white !important; }
+    .print-hide { display: none !important; }
+  }
+}
+
+@keyframes barCursor {
+  from { transform: translateX(0%); }
+  to { transform: translateX(100%); }
+}
