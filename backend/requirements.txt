@@ -15,10 +15,10 @@ audioread==3.0.1
 # madmom requires Python 3.9 and Cython at build time.
 Cython==0.29.36
 mido==1.3.2
-madmom==0.16.1
+# madmom==0.16.1
 
 # Chord recognition via Chordino Vamp plugin
-vamp==1.1.0
+# vamp==1.1.0
 
 # Source separation (loaded lazily on first request)
 demucs==4.0.1
